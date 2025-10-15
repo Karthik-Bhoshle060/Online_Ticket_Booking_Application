@@ -1,0 +1,28 @@
+<div class="container text-center mt-4">
+  <h4>
+    {{ routeDetails.transport }} | {{ routeDetails.from }} →
+    {{ routeDetails.to }}
+  </h4>
+  <p>Date: {{ routeDetails.date }} | ₹{{ routeDetails.price }} per seat</p>
+
+  <div class="seat-grid my-3 d-flex flex-wrap justify-content-center">
+    <button
+      *ngFor="let seat of seats"
+      (click)="toggleSeat(seat)"
+      [ngClass]="{
+        'btn-success': selectedSeats.includes(seat),
+        'btn-outline-secondary': !selectedSeats.includes(seat)
+      }"
+      class="m-1 btn btn-sm"
+    >
+      {{ seat }}
+    </button>
+  </div>
+
+  <div *ngIf="selectedSeats.length > 0">
+    <p>Selected Seats: {{ selectedSeats.join(", ") }}</p>
+    <button class="btn btn-primary" (click)="confirmBooking()">
+      Confirm Booking
+    </button>
+  </div>
+</div>

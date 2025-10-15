@@ -1,0 +1,46 @@
+<div class="container">
+  <h2>Online Ticket Booking</h2>
+
+  <form [formGroup]="bookingForm" (ngSubmit)="search()" class="booking-form">
+    <div class="form-group">
+      <label>From</label>
+      <input formControlName="from" placeholder="Enter source city" />
+    </div>
+
+    <div class="form-group">
+      <label>To</label>
+      <input formControlName="to" placeholder="Enter destination city" />
+    </div>
+
+    <div class="form-group">
+      <label>Date</label>
+      <input type="date" formControlName="date" />
+    </div>
+
+    <button type="submit" [disabled]="bookingForm.invalid">Search</button>
+  </form>
+
+  <div *ngIf="seats.length > 0" class="seats">
+    <div class="seat-layout">
+      <div *ngFor="let seatss of seats; let i = index" class="seat-column">
+        <div *ngFor="let seat of seatss; let j = index" class="seat-container">
+          <button
+            [disabled]="seat.booked"
+            [ngClass]="{
+              booked: seat.booked,
+              selected: selectedSeats.includes(seat.seatNo),
+              second:
+                seat.seatNo[1].includes('2') &&
+                seat.seatNo.includes('B') == false
+            }"
+            (click)="toggleSeat(seat)"
+          >
+            {{ seat.seatNo }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <button class="confirm" (click)="confirmBooking()">Confirm Booking</button>
+  </div>
+</div>

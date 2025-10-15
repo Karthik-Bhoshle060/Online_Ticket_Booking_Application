@@ -1,0 +1,11 @@
+<div class="container mt-5 text-center">
+  <h4>Booking Summary</h4>
+  <p>From: {{ route.from }} → To: {{ route.to }}</p>
+  <p>Date: {{ route.date }}</p>
+  <p>Seats: {{ seats.join(", ") }}</p>
+  <p>Total Fare: ₹{{ seats.length * route.price }}</p>
+
+  <button class="btn btn-success mt-3" (click)="confirmBooking()">
+    Confirm
+  </button>
+</div>
